@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sathvik Balera S — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#060A12; --bg2:#0C1220; --surface:#0F1825; --surface2:#152030;
+  --cyan:#00F5FF; --lime:#A8FF3E; --violet:#8B5CF6; --text:#E2EAF4; --muted:#64748B;
+  --border:rgba(0,245,255,0.12);
+  --glow-cyan:0 0 40px rgba(0,245,255,0.18); --glow-lime:0 0 40px rgba(168,255,62,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{width:10px;height:10px;background:var(--cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 16px var(--cyan),0 0 32px rgba(0,245,255,0.4);transition:width .25s,height .25s,background .25s;}
+#cur-trail{width:32px;height:32px;border:1px solid rgba(0,245,255,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+/* CANVAS */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;opacity:.7;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:flex;justify-content:space-between;align-items:center;background:rgba(6,10,18,0.82);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:padding .3s;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--lime);transition:width .3s;}
+.nav-links a:hover{color:var(--lime);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 64px 80px;max-width:1300px;margin:0 auto;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:600;margin-bottom:28px;animation:fadeUp .8s both;}
+.hero-eyebrow span{width:32px;height:1px;background:var(--lime);display:inline-block;}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,10vw,148px);line-height:.92;letter-spacing:2px;animation:fadeUp .9s .1s both;}
+.hero-name .line1{color:var(--text);display:block;}
+.hero-name .line2{display:block;-webkit-text-stroke:2px var(--cyan);color:transparent;position:relative;}
+.hero-name .line2::after{content:attr(data-text);position:absolute;left:0;top:0;background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;clip-path:inset(0 100% 0 0);animation:reveal 1.2s 1s cubic-bezier(.77,0,.18,1) forwards;}
+@keyframes reveal{to{clip-path:inset(0 0% 0 0);}}
+.hero-role{font-size:clamp(16px,2vw,22px);color:var(--muted);font-weight:300;margin-top:24px;min-height:32px;animation:fadeUp 1s .25s both;}
+.hero-role .typed{color:var(--cyan);font-weight:500;}
+.hero-desc{max-width:560px;font-size:16px;color:var(--muted);line-height:1.85;margin-top:28px;animation:fadeUp 1s .35s both;}
+.hero-actions{display:flex;gap:18px;margin-top:52px;flex-wrap:wrap;animation:fadeUp 1s .45s both;}
+.btn-cta{padding:15px 36px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;display:inline-flex;align-items:center;gap:10px;}
+.btn-fill{background:linear-gradient(135deg,var(--cyan),var(--lime));color:#060A12;box-shadow:0 4px 28px rgba(0,245,255,0.25);}
+.btn-fill:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(0,245,255,0.45);}
+.btn-ghost{border:1px solid rgba(0,245,255,0.3);color:var(--cyan);}
+.btn-ghost:hover{border-color:var(--cyan);background:rgba(0,245,255,0.06);transform:translateY(-3px);}
+.hero-metrics{display:flex;gap:56px;margin-top:80px;animation:fadeUp 1s .55s both;}
+.metric{display:flex;flex-direction:column;gap:4px;position:relative;}
+.metric::after{content:'';position:absolute;right:-28px;top:10%;bottom:10%;width:1px;background:var(--border);}
+.metric:last-child::after{display:none;}
+.metric-num{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;background:linear-gradient(135deg,var(--cyan),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.metric-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.scroll-hint{position:absolute;bottom:40px;left:64px;display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);animation:fadeUp 1s .7s both;}
+.scroll-hint::before{content:'';width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--muted));animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;position:relative;z-index:2;background:var(--surface);}
+.ticker{display:flex;gap:60px;width:max-content;animation:tick 22s linear infinite;}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:20px;}
+.ticker-item span{color:var(--lime);font-size:12px;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{position:relative;z-index:2;padding:120px 64px;max-width:1300px;margin:0 auto;opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s ease;}
+.section.in-view{opacity:1;transform:translateY(0);}
+.sec-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.sec-tag::before{content:'';width:24px;height:1px;background:var(--lime);}
+.sec-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:1px;margin-bottom:70px;}
+.sec-heading em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start;}
+.about-text p{font-size:16px;color:var(--muted);line-height:1.9;margin-bottom:20px;}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.chip{padding:7px 16px;border-radius:100px;font-size:12px;letter-spacing:.5px;font-weight:500;border:1px solid var(--border);color:var(--cyan);background:rgba(0,245,255,0.05);transition:all .25s;cursor:none;}
+.chip:hover{background:rgba(0,245,255,0.12);border-color:var(--cyan);transform:translateY(-2px);}
+.contact-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--glow-cyan);}
+.contact-panel h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;margin-bottom:6px;}
+.c-item{display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:all .3s;cursor:none;}
+.c-item:hover{border-color:var(--lime);color:var(--lime);transform:translateX(6px);}
+.c-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.c-info{display:flex;flex-direction:column;gap:2px;}
+.c-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.c-val{font-size:14px;font-weight:500;}
+
+/* EDUCATION */
+.edu-list{display:flex;flex-direction:column;gap:0;}
+.edu-item{display:flex;gap:28px;padding-bottom:52px;position:relative;}
+.edu-item::after{content:'';position:absolute;left:27px;top:56px;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(0,245,255,0.35),transparent);}
+.edu-item:last-child::after{display:none;}
+.edu-dot{width:56px;height:56px;flex-shrink:0;border-radius:16px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;z-index:1;transition:all .3s;}
+.edu-item:hover .edu-dot{background:linear-gradient(135deg,var(--cyan),var(--lime));border-color:transparent;box-shadow:var(--glow-lime);}
+.edu-card{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 32px;transition:all .35s;}
+.edu-card:hover{border-color:rgba(0,245,255,0.4);box-shadow:var(--glow-cyan);}
+.edu-degree{font-size:19px;font-weight:700;margin-bottom:6px;}
+.edu-school{font-size:14px;color:var(--cyan);margin-bottom:14px;}
+.edu-badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{padding:4px 14px;border-radius:100px;font-size:12px;font-weight:500;background:rgba(0,245,255,0.08);border:1px solid rgba(0,245,255,0.2);color:var(--cyan);}
+.badge.gold{background:rgba(255,214,0,0.08);border-color:rgba(255,214,0,0.25);color:#FFD600;}
+.edu-course{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7;font-style:italic;}
+
+/* INTERNSHIPS */
+.intern-list{display:flex;flex-direction:column;gap:24px;}
+.intern-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 36px;position:relative;overflow:hidden;transition:all .35s;}
+.intern-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.intern-card:hover::before{transform:scaleX(1);}
+.intern-card:hover{border-color:rgba(0,245,255,0.35);box-shadow:var(--glow-cyan);transform:translateY(-4px);}
+.intern-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;gap:16px;flex-wrap:wrap;}
+.intern-role{font-size:20px;font-weight:700;margin-bottom:5px;}
+.intern-org{color:var(--cyan);font-size:14px;font-weight:500;}
+.intern-meta{padding:6px 16px;border-radius:100px;font-size:12px;font-weight:500;letter-spacing:.5px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);color:#C4B5FD;white-space:nowrap;flex-shrink:0;}
+.intern-pts{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.intern-pts li{font-size:14px;color:var(--muted);line-height:1.7;padding-left:20px;position:relative;}
+.intern-pts li::before{content:'▸';position:absolute;left:0;color:var(--lime);font-size:11px;top:2px;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px;}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.23,1,.32,1);cursor:none;}
+.proj-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,255,0.08),transparent 70%);pointer-events:none;opacity:0;transition:opacity .4s;transform:translate(-50%,-50%);}
+.proj-card:hover .proj-glow{opacity:1;}
+.proj-card:hover{border-color:rgba(0,245,255,0.35);transform:translateY(-8px) scale(1.01);box-shadow:0 24px 64px rgba(0,245,255,0.1);}
+.proj-num{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;-webkit-text-stroke:1px rgba(0,245,255,0.2);color:transparent;margin-bottom:14px;transition:all .3s;}
+.proj-card:hover .proj-num{-webkit-text-stroke-color:rgba(0,245,255,0.6);}
+.proj-name{font-size:18px;font-weight:700;margin-bottom:12px;}
+.proj-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+.proj-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+.proj-pill{font-size:11px;padding:4px 10px;border-radius:5px;background:rgba(168,255,62,0.07);border:1px solid rgba(168,255,62,0.2);color:var(--lime);letter-spacing:.3px;}
+.proj-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--cyan);font-weight:600;text-decoration:none;letter-spacing:.5px;transition:gap .2s,color .2s;cursor:none;}
+.proj-link:hover{gap:12px;color:var(--lime);}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.skill-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 30px;transition:all .3s;}
+.skill-box:hover{border-color:rgba(0,245,255,0.35);box-shadow:var(--glow-cyan);}
+.skill-hd{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:9px;}
+.skill-tag{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;background:var(--surface2);border:1px solid var(--border);color:var(--text);transition:all .22s;cursor:default;}
+.skill-tag:hover{background:rgba(0,245,255,0.08);border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);}
+
+/* FOOTER */
+.footer-section{position:relative;z-index:2;text-align:center;padding:100px 64px 60px;border-top:1px solid var(--border);}
+.footer-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,110px);letter-spacing:2px;line-height:.95;background:linear-gradient(135deg,var(--cyan),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:28px;}
+.footer-sub{font-size:16px;color:var(--muted);margin-bottom:48px;line-height:1.8;}
+.footer-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:56px;}
+.fl{padding:13px 28px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:all .3s;cursor:none;display:inline-flex;align-items:center;gap:8px;}
+.fl-primary{background:linear-gradient(135deg,var(--cyan),var(--lime));color:#060A12;}
+.fl-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,245,255,0.35);}
+.fl-outline{border:1px solid var(--border);color:var(--text);}
+.fl-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+.footer-copy{font-size:13px;color:var(--muted);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:14px 24px;}
+  .nav-links{gap:18px;}
+  #hero,.section,.footer-section{padding-left:24px;padding-right:24px;}
+  #hero{padding-top:120px;}
+  .about-wrap{grid-template-columns:1fr;gap:48px;}
+  .hero-metrics{gap:28px;flex-wrap:wrap;}
+  .proj-grid{grid-template-columns:1fr;}
+  .scroll-hint{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-trail"></div>
+<canvas id="net"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">SBS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#internships">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact-section">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-eyebrow"><span></span> Open to Internships &amp; Opportunities</div>
+  <h1 class="hero-name">
+    <span class="line1">Sathvik</span>
+    <span class="line2" data-text="Balera S">Balera S</span>
+  </h1>
+  <p class="hero-role">MCA Student · <span class="typed"></span></p>
+  <p class="hero-desc">Building intelligent systems at the intersection of AI, full-stack development, and data analytics. Turning ideas into impactful digital products — one project at a time.</p>
+  <div class="hero-actions">
+    <a href="https://github.com/Sathvikbs" target="_blank" class="btn-cta btn-fill">⚡ View GitHub</a>
+    <a href="https://www.linkedin.com/in/sathvik-balera-s-55b866250" target="_blank" class="btn-cta btn-ghost">🔗 LinkedIn</a>
+  </div>
+  <div class="hero-metrics">
+    <div class="metric"><span class="metric-num" data-target="3">0</span><span class="metric-label">Internships</span></div>
+    <div class="metric"><span class="metric-num" data-target="8">0</span><span class="metric-label">Projects Built</span></div>
+    <div class="metric"><span class="metric-num" data-val="8.19">8.19</span><span class="metric-label">BCA CGPA</span></div>
+    <div class="metric"><span class="metric-num" data-target="5">0</span><span class="metric-label">AI Projects</span></div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-item">AI Automation <span>✦</span></div>
+    <div class="ticker-item">Full-Stack Development <span>✦</span></div>
+    <div class="ticker-item">Data Analytics <span>✦</span></div>
+    <div class="ticker-item">Python <span>✦</span></div>
+    <div class="ticker-item">MySQL &amp; MongoDB <span>✦</span></div>
+    <div class="ticker-item">REST APIs <span>✦</span></div>
+    <div class="ticker-item">PHP &amp; JavaScript <span>✦</span></div>
+    <div class="ticker-item">Prompt Engineering <span>✦</span></div>
+    <div class="ticker-item">AI Automation <span>✦</span></div>
+    <div class="ticker-item">Full-Stack Development <span>✦</span></div>
+    <div class="ticker-item">Data Analytics <span>✦</span></div>
+    <div class="ticker-item">Python <span>✦</span></div>
+    <div class="ticker-item">MySQL &amp; MongoDB <span>✦</span></div>
+    <div class="ticker-item">REST APIs <span>✦</span></div>
+    <div class="ticker-item">PHP &amp; JavaScript <span>✦</span></div>
+    <div class="ticker-item">Prompt Engineering <span>✦</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <p class="sec-tag">Who I Am</p>
+  <h2 class="sec-heading">About <em>Me</em></h2>
+  <div class="about-wrap">
+    <div class="about-text">
+      <p>I'm Sathvik Balera S — a driven MCA student at AMC Engineering College, Bangalore (VTU), building on a strong BCA foundation from S.R. Nagappa Shetty Memorial College of Applied Science (CGPA: 8.19).</p>
+      <p>My journey spans AI automation at the Mirai Winter AI Internship 2026, data analytics at Besent Technologies, and web development at Innovant IT Solutions — three internships that shaped me into a well-rounded developer.</p>
+      <p>I'm passionate about making technology that solves real problems — from AI-powered interview platforms to intelligent appointment booking systems. Every project is a chance to build something that matters.</p>
+      <div class="about-chips">
+        <span class="chip">🤖 AI Automation</span>
+        <span class="chip">📊 Data Analytics</span>
+        <span class="chip">🌐 Full-Stack Dev</span>
+        <span class="chip">🐍 Python</span>
+        <span class="chip">🗄️ MySQL &amp; MongoDB</span>
+        <span class="chip">📡 REST APIs</span>
+      </div>
+    </div>
+    <div class="contact-panel" id="contact-section">
+      <h3>Get In Touch</h3>
+      <a href="tel:+918722490567" class="c-item">
+        <div class="c-icon">📞</div>
+        <div class="c-info"><span class="c-lbl">Phone</span><span class="c-val">+91 8722490567</span></div>
+      </a>
+      <a href="mailto:sathvikbs88@gmail.com" class="c-item">
+        <div class="c-icon">✉️</div>
+        <div class="c-info"><span class="c-lbl">Email</span><span class="c-val">sathvikbs88@gmail.com</span></div>
+      </a>
+      <a href="https://github.com/Sathvikbs" target="_blank" class="c-item">
+        <div class="c-icon">⚡</div>
+        <div class="c-info"><span class="c-lbl">GitHub</span><span class="c-val">github.com/Sathvikbs</span></div>
+      </a>
+      <a href="https://www.linkedin.com/in/sathvik-balera-s-55b866250" target="_blank" class="c-item">
+        <div class="c-icon">🔗</div>
+        <div class="c-info"><span class="c-lbl">LinkedIn</span><span class="c-val">linkedin.com/in/sathvik-balera-s</span></div>
+      </a>
+      <div class="c-item" style="cursor:default;">
+        <div class="c-icon">📍</div>
+        <div class="c-info"><span class="c-lbl">Location</span><span class="c-val">Bangalore, Karnataka, India</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <p class="sec-tag">Academic Journey</p>
+  <h2 class="sec-heading">My <em>Education</em></h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-dot">🎓</div>
+      <div class="edu-card">
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">AMC Engineering College, Bangalore &nbsp;·&nbsp; VTU</div>
+        <div class="edu-badges"><span class="badge">2025 – Present</span><span class="badge">1st Year — Pursuing</span></div>
+        <div class="edu-course">Relevant Coursework: Data Structures, Algorithms, Artificial Intelligence, Software Engineering, Cloud Computing</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot">💻</div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">S.R. Nagappa Shetty Memorial College of Applied Science &nbsp;·&nbsp; Kuvempu University</div>
+        <div class="edu-badges"><span class="badge">2022 – 2025</span><span class="badge gold">CGPA: 8.19 / 10</span></div>
+        <div class="edu-course">Coursework: Python, Java, PHP, Database Management Systems, Web Development, Computer Networks</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot">📚</div>
+      <div class="edu-card">
+        <div class="edu-degree">Intermediate – Commerce with Computer Science (PUC)</div>
+        <div class="edu-school">Karnataka Board &nbsp;·&nbsp; Shikaripura</div>
+        <div class="edu-badges"><span class="badge">2020 – 2022</span><span class="badge gold">82.33%</span></div>
+        <div class="edu-course">Core Subjects: Economics, Business Studies, Accountancy, Computer Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section class="section" id="internships">
+  <p class="sec-tag">Real-World Experience</p>
+  <h2 class="sec-heading">Internship <em>Experience</em></h2>
+  <div class="intern-list">
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><div class="intern-role">🤖 AI Automation Intern</div><div class="intern-org">Mirai Winter AI Internship 2026</div></div>
+        <span class="intern-meta">Jan – Feb 2025 &nbsp;|&nbsp; Remote</span>
+      </div>
+      <ul class="intern-pts">
+        <li>Built 5 end-to-end AI automation projects using Python and AI APIs — Weather App, Email Automation, Contact Form Submitter, Calendar Task Marker, and AI-powered Doctor Appointment Booking System.</li>
+        <li>Designed intelligent workflows integrating prompt engineering and third-party API pipelines for real-world automation use cases.</li>
+        <li>Gained deep hands-on experience with AI tools, workflow design, and programmatic API integration.</li>
+      </ul>
+    </div>
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><div class="intern-role">📊 Data Analyst Intern</div><div class="intern-org">Besent Technologies, Bangalore</div></div>
+        <span class="intern-meta">2025 &nbsp;|&nbsp; Remote</span>
+      </div>
+      <ul class="intern-pts">
+        <li>Performed data collection, cleaning, and exploratory data analysis (EDA) on structured business datasets.</li>
+        <li>Built Python-based data visualisations and analytical reports to surface actionable insights for business decisions.</li>
+        <li>Collaborated with cross-functional teams on trend identification and pattern recognition tasks.</li>
+      </ul>
+    </div>
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><div class="intern-role">🌐 Web Development Intern</div><div class="intern-org">Innovant IT Solutions</div></div>
+        <span class="intern-meta">2024 &nbsp;|&nbsp; On-site</span>
+      </div>
+      <ul class="intern-pts">
+        <li>Developed and deployed dynamic PHP &amp; MySQL web applications for internal business operations.</li>
+        <li>Built responsive interfaces with robust backend logic, database management, and secure user workflows.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <p class="sec-tag">What I've Built</p>
+  <h2 class="sec-heading">Featured <em>Projects</em></h2>
+  <div class="proj-grid">
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">01</div><div class="proj-name">Mock Interview Preparation Platform</div><div class="proj-desc">AI-powered full-stack platform for students and job seekers to practise interviews with intelligent question generation and real-time feedback.</div><div class="proj-pills"><span class="proj-pill">Full-Stack</span><span class="proj-pill">PHP</span><span class="proj-pill">MySQL</span><span class="proj-pill">AI</span><span class="proj-pill">MCA Sem 1</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">02</div><div class="proj-name">Form Validation + API Integration</div><div class="proj-desc">Full-stack form app with strict client &amp; server-side constraints, external REST API integration, and secure MySQL data storage.</div><div class="proj-pills"><span class="proj-pill">Full-Stack</span><span class="proj-pill">REST API</span><span class="proj-pill">PHP</span><span class="proj-pill">MySQL</span><span class="proj-pill">MCA Sem 1</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">03</div><div class="proj-name">AI Doctor Appointment Booking</div><div class="proj-desc">Chatbot-based system enabling patients to book doctor appointments via natural language input using Python and AI APIs.</div><div class="proj-pills"><span class="proj-pill">Python</span><span class="proj-pill">AI API</span><span class="proj-pill">Chatbot</span><span class="proj-pill">Mirai Internship</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">04</div><div class="proj-name">Weather Application</div><div class="proj-desc">Real-time weather app integrating a third-party Weather API with dynamic location-based UI and live data rendering.</div><div class="proj-pills"><span class="proj-pill">Python</span><span class="proj-pill">Weather API</span><span class="proj-pill">API Integration</span><span class="proj-pill">Mirai Internship</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">05</div><div class="proj-name">Email Automation &amp; Contact Form Submitter</div><div class="proj-desc">Automated email drafting and sending pipelines in Python, plus a programmatic contact form submission tool for web endpoints.</div><div class="proj-pills"><span class="proj-pill">Python</span><span class="proj-pill">Email API</span><span class="proj-pill">Automation</span><span class="proj-pill">Mirai Internship</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">06</div><div class="proj-name">Calendar Task Marker</div><div class="proj-desc">AI productivity tool to auto-mark and organise tasks in calendar format using Python, streamlining daily planning and scheduling.</div><div class="proj-pills"><span class="proj-pill">Python</span><span class="proj-pill">Calendar API</span><span class="proj-pill">AI Automation</span><span class="proj-pill">Mirai Internship</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">07</div><div class="proj-name">Employee Leave Management System</div><div class="proj-desc">Role-based leave management system with application, approval workflow, and full record tracking for employees and admins.</div><div class="proj-pills"><span class="proj-pill">PHP</span><span class="proj-pill">MySQL</span><span class="proj-pill">Role-Based Auth</span><span class="proj-pill">BCA Project</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">08</div><div class="proj-name">Expenses Tracker Application</div><div class="proj-desc">Personal finance tracker with secure authentication, expense categorisation, CRUD operations, and dynamic data visualisations.</div><div class="proj-pills"><span class="proj-pill">PHP</span><span class="proj-pill">MySQL</span><span class="proj-pill">Data Viz</span><span class="proj-pill">Auth</span><span class="proj-pill">BCA Project</span></div><a href="https://github.com/Sathvikbs" target="_blank" class="proj-link">View on GitHub →</a></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <p class="sec-tag">Technical Arsenal</p>
+  <h2 class="sec-heading">Skills &amp; <em>Technologies</em></h2>
+  <div class="skills-wrap">
+    <div class="skill-box"><div class="skill-hd"><span>🐍</span> Programming Languages</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">PHP</span><span class="skill-tag">JavaScript</span></div></div>
+    <div class="skill-box"><div class="skill-hd"><span>🌐</span> Web Development</div><div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">PHP</span><span class="skill-tag">REST APIs</span></div></div>
+    <div class="skill-box"><div class="skill-hd"><span>🗄️</span> Database</div><div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">SQL</span><span class="skill-tag">DB Design</span></div></div>
+    <div class="skill-box"><div class="skill-hd"><span>🤖</span> AI &amp; Automation</div><div class="skill-tags"><span class="skill-tag">AI APIs</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">Workflow Automation</span></div></div>
+    <div class="skill-box"><div class="skill-hd"><span>📊</span> Data Analytics</div><div class="skill-tags"><span class="skill-tag">Data Cleaning</span><span class="skill-tag">EDA</span><span class="skill-tag">Data Visualization</span><span class="skill-tag">Pandas</span></div></div>
+    <div class="skill-box"><div class="skill-hd"><span>🛠️</span> Tools</div><div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">VS Code</span><span class="skill-tag">XAMPP</span></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-section">
+  <div class="footer-big">Let's Connect</div>
+  <p class="footer-sub">
+    MCA Student &nbsp;·&nbsp; AI Developer &nbsp;·&nbsp; Full-Stack Builder &nbsp;·&nbsp; Bangalore, India<br/>
+    Open to internships, collaborations, and exciting opportunities.
+  </p>
+  <div class="footer-links">
+    <a href="https://github.com/Sathvikbs" target="_blank" class="fl fl-primary">⚡ GitHub</a>
+    <a href="https://www.linkedin.com/in/sathvik-balera-s-55b866250" target="_blank" class="fl fl-outline">🔗 LinkedIn</a>
+    <a href="mailto:sathvikbs88@gmail.com" class="fl fl-outline">✉️ Email</a>
+    <a href="tel:+918722490567" class="fl fl-outline">📞 Call</a>
+  </div>
+  <p class="footer-copy">© 2026 Sathvik Balera S &nbsp;·&nbsp; Crafted with passion from Bangalore 🇮🇳</p>
+</div>
+
+<script>
+// ═══ PARTICLE NETWORK ═══
+(function(){
+  const c=document.getElementById('net'),ctx=c.getContext('2d');
+  let W,H,pts=[],mouse={x:-9999,y:-9999};
+  const N=70,DIST=130,MDIST=160;
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  for(let i=0;i<N;i++) pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<MDIST){p.vx+=dx/d*.04;p.vy+=dy/d*.04;}
+      ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,245,255,0.5)';ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<DIST){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(0,245,255,${(1-d/DIST)*.2})`;ctx.lineWidth=.6;ctx.stroke();}
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══ CURSOR ═══
+const cur=document.getElementById('cur'),trail=document.getElementById('cur-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){tx+=(mx-tx)*.13;ty+=(my-ty)*.13;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.proj-card,.skill-tag,.chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';cur.style.background='var(--lime)';cur.style.boxShadow='0 0 20px var(--lime)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur.style.background='var(--cyan)';cur.style.boxShadow='0 0 16px var(--cyan),0 0 32px rgba(0,245,255,0.4)';});
+});
+
+// ═══ NAV SHRINK ═══
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.style.padding=scrollY>60?'12px 64px':'18px 64px';});
+
+// ═══ SCROLL REVEAL ═══
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in-view');}),{threshold:.08});
+document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+
+// ═══ TYPING EFFECT ═══
+(function(){
+  const words=['AI Developer','Data Analyst','Full-Stack Builder','Python Enthusiast','MCA Student'];
+  let wi=0,ci=0,del=false;
+  const el=document.querySelector('.typed');
+  function tick(){
+    const w=words[wi%words.length];
+    if(!del){el.textContent=w.slice(0,++ci);if(ci>w.length){del=true;setTimeout(tick,1600);return;}}
+    else{el.textContent=w.slice(0,--ci);if(ci<0){del=false;wi++;ci=0;setTimeout(tick,350);return;}}
+    setTimeout(tick,del?50:80);
+  }
+  setTimeout(tick,1200);
+})();
+
+// ═══ COUNTERS ═══
+(function(){
+  const cObs=new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){
+      document.querySelectorAll('.metric-num[data-target]').forEach(el=>{
+        const target=+el.dataset.target;
+        let cur=0,step=target/90;
+        const id=setInterval(()=>{cur+=step;if(cur>=target){el.textContent=target+'+';clearInterval(id);}else{el.textContent=Math.floor(cur)+'+';}},16);
+      });
+      cObs.disconnect();
+    }
+  },{threshold:.5});
+  const hm=document.querySelector('.hero-metrics');
+  if(hm)cObs.observe(hm);
+})();
+
+// ═══ PROJECT CARD MOUSE GLOW ═══
+document.querySelectorAll('.proj-card').forEach(card=>{
+  const glow=card.querySelector('.proj-glow');
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    glow.style.left=(e.clientX-r.left)+'px';
+    glow.style.top=(e.clientY-r.top)+'px';
+  });
+});
+</script>
+</body>
+</html>
